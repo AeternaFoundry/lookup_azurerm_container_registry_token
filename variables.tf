@@ -5,12 +5,18 @@ Required:
     - container_registry_name
     - name
     - resource_group_name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     container_registry_name = string
     name                    = string
     resource_group_name     = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
@@ -18,7 +24,7 @@ EOT
         can(regex("^[a-zA-Z][a-zA-Z0-9-]{4,48}$", v.name))
       )
     ])
-    error_message = ""
+    error_message = "must match ^[a-zA-Z][a-zA-Z0-9-]{4,48}$"
   }
   validation {
     condition = alltrue([
